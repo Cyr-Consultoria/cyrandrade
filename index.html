@@ -431,6 +431,33 @@ body .consent button,body .consent button.sim{border-radius:0;background:transpa
 }
 @media (prefers-reduced-transparency:reduce){#cab.rolado{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
+
+<style id="azul">
+/* 23/11/2026 — terceira cor: o azul aprovado na assinatura (16/11). Só destaque, ~10% da tela. */
+:root{--azul:#2F7DD1;--azul-claro:#5B9BE6}
+.btn-prim{background:var(--azul);color:var(--bg)}
+.btn-prim:hover{background:var(--azul-claro)}
+.btn:focus-visible{box-shadow:inset 0 0 0 3px var(--bg),inset 0 0 0 5px var(--azul-claro)}
+:focus-visible{outline-color:var(--azul-claro)}
+.gaveta-in li a[aria-current]{box-shadow:inset 2px 0 0 var(--azul)}
+.gaveta-in li a[aria-current] .mono{color:var(--azul-claro)}
+.chapeu::before{background:var(--azul)}
+.porta.principal{box-shadow:inset 0 2px 0 var(--azul)}
+.porta.principal .chapeu,.porta.principal .mono{color:var(--azul-claro)}
+.svg-n{fill:var(--azul-claro)}
+.svg-tx.forte{fill:var(--azul-claro)}
+/* segunda leva (23/11): números de prova, faixa "agora", Conversar do topo, links e abas */
+.credito b{color:var(--azul-claro)}
+.numeros b,.numeros6 b{color:var(--azul-claro)}
+.agora{border-color:rgba(47,125,209,.55)}
+.agora b{color:var(--azul-claro)}
+#cab .btn-sm[data-zap]{box-shadow:inset 0 0 0 1px var(--azul);color:var(--azul-claro)}
+#cab .btn-sm[data-zap]:hover{background:rgba(47,125,209,.12)}
+.menu a:hover{color:var(--azul-claro)}
+.link{border-bottom-color:var(--azul)}
+.link span{color:var(--azul-claro)}
+.marcador{background:var(--azul)}
+</style>
 </head>
 <body>
 
