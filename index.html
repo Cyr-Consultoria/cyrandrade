@@ -203,6 +203,10 @@ html.menu-aberto{overflow:hidden}
 .agora .mono{font-size:.62rem;color:var(--tx)}
 .agora b{font:600 1rem/1 var(--fm);color:var(--tx)}
 .agora i{font-style:normal;margin-left:auto}
+.agora a{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:inherit;text-decoration:none}
+.agora a:hover,.agora a:focus-visible{color:var(--tx)}
+.agora a i{margin-left:2px;color:var(--azul-claro,currentColor)}
+.agora a b{white-space:nowrap;flex:none}
 /* ===== portas de entrada ===== */
 .portas{display:grid;gap:16px;margin-top:40px;align-items:stretch}
 @media (min-width:760px){.portas{grid-template-columns:1fr 1fr}}
@@ -512,9 +516,9 @@ body .consent button,body .consent button.sim{border-radius:0;background:transpa
       <ul class="credito sobe" style="--d:4">
         <li><b>52</b>sistemas no ar</li><li><b>15</b>anos dentro de empresas</li><li><b>MBA</b>Gestão Empresarial, FGV</li>
       </ul>
-      <a class="agora sobe" style="--d:5" href="#portas"><span class="mono">Agora</span>
-        <span><b class="js-cbs-n">01/2027</b> <span class="js-cbs-t">a CBS começa a valer</span></span>
-        <span><b class="js-6x1-n">12/2026</b> <span class="js-6x1-t">duas folgas e 42 horas</span></span><i aria-hidden="true">→</i></a>
+      <div class="agora sobe" style="--d:5"><span class="mono">Agora</span>
+        <a href="/precificacao-2027.html"><b class="js-cbs-n">01/2027</b> <span class="js-cbs-t">a CBS começa a valer</span> <i aria-hidden="true">→</i></a>
+        <a href="/escala-6x1.html"><b class="js-6x1-n">12/2026</b> <span class="js-6x1-t">duas folgas e 42 horas</span> <i aria-hidden="true">→</i></a></div>
     </div>
     <figure class="arte" aria-hidden="true">
       <svg id="prisma" viewBox="0 50 560 510"></svg>
