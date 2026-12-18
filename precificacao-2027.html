@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Preço com a CBS em 2027 | Cyr Andrade</title>
-<meta name="description" content="Simulador da CBS em 2027: quanto o preço muda em serviço e locação, no Lucro Presumido e no Lucro Real, e quanto custa para cada cliente depois do crédito.">
+<meta name="description" content="Simulador da CBS em 2027: quanto o preço muda em serviço, locação e venda de mercadoria, no Lucro Presumido e no Lucro Real, e quanto custa para cada cliente depois do crédito.">
 <meta name="theme-color" content="#050607">
 <link rel="canonical" href="https://cyrandrade.com.br/precificacao-2027.html">
 <meta property="og:title" content="Quanto o seu preço muda com a CBS em 2027">
-<meta property="og:description" content="Simulador da CBS em 2027: quanto o preço muda em serviço e locação, no Lucro Presumido e no Lucro Real, e quanto custa para cada cliente depois do crédito.">
+<meta property="og:description" content="Simulador da CBS em 2027: quanto o preço muda em serviço, locação e venda de mercadoria, no Lucro Presumido e no Lucro Real, e quanto custa para cada cliente depois do crédito.">
 <meta property="og:image" content="https://cyrandrade.com.br/og-capa.png">
 <meta property="og:url" content="https://cyrandrade.com.br/precificacao-2027.html">
 <style>
@@ -114,7 +114,7 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding:28px 0 40px;colo
 
 <span class="cota">Reforma Tributária · CBS em 2027</span>
 <h1>Quanto o seu preço muda <b>com a CBS em 2027</b></h1>
-<p class="lead">Em janeiro de 2027, PIS e Cofins acabam e entra a CBS, cobrada por fora do preço: 10,4% de CBS e 0,1% de IBS na nota, a alíquota de referência de 10,5% fixada pelo Senado em 09/12/2026. A conta mantém o que a empresa recebe hoje, depois dos impostos, e mostra quanto custa para cada cliente.</p>
+<p class="lead">Em janeiro de 2027, PIS e Cofins acabam e entra a CBS, cobrada por fora do preço: 10,4% de CBS e 0,1% de IBS na nota, a alíquota de referência de 10,5% fixada pelo Senado em 09/12/2026. A conta vale para serviço, locação e venda de mercadoria, mantém o que a empresa recebe hoje depois dos impostos e mostra quanto custa para cada cliente.</p>
 
 <form id="conta" novalidate onsubmit="return false">
   <div>
@@ -130,8 +130,14 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding:28px 0 40px;colo
     <p class="erro" id="erro-iss" role="alert" hidden></p>
   </div>
   <div>
-    <span class="rot" id="rot-cred">O cliente do Lucro Real toma crédito de PIS e Cofins nessa compra hoje?</span>
-    <span class="dica">Dá crédito o que é insumo da atividade dele e o aluguel de máquinas e equipamentos. Consultoria, contabilidade e marketing, em geral, não dão.</span>
+    <label for="icms">ICMS da venda</label>
+    <span class="dica">Vale para os cenários de mercadoria. Em Minas, a alíquota interna geral é de 18%.</span>
+    <div class="campo-num"><input type="text" id="icms" inputmode="decimal" autocomplete="off" value="18"><span class="un">%</span></div>
+    <p class="erro" id="erro-icms" role="alert" hidden></p>
+  </div>
+  <div>
+    <span class="rot" id="rot-cred">O cliente empresa toma crédito nessa compra hoje?</span>
+    <span class="dica">Dá crédito o que ele revende, o que é insumo da atividade dele e o aluguel de máquinas e equipamentos. Consultoria, contabilidade e marketing, em geral, não dão. No Lucro Real o crédito é de PIS e Cofins; na mercadoria, entra também o ICMS.</span>
     <div class="opcoes" role="group" aria-labelledby="rot-cred">
       <button type="button" data-cred="1" aria-pressed="true">Sim</button>
       <button type="button" data-cred="0" aria-pressed="false">Não</button>
@@ -140,7 +146,7 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding:28px 0 40px;colo
 </form>
 
 <section class="res" aria-live="polite">
-  <article class="cen" data-k="a" data-regime="presumido" data-iss="1">
+  <article class="cen" data-k="a" data-regime="presumido" data-tipo="serv">
     <span class="cota">Cenário 1</span>
     <h2>Serviço no Lucro Presumido</h2>
     <p class="sub">Sai PIS e Cofins de 3,65%. O ISS continua.</p>
@@ -151,21 +157,10 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding:28px 0 40px;colo
       <thead><tr><th scope="col">Quem compra</th><th scope="col">Hoje</th><th scope="col">2027</th><th scope="col">Diferença</th></tr></thead>
       <tbody id="t-a"></tbody>
     </table>
+    <p class="leitura" id="l-a" hidden></p>
   </article>
-  <article class="cen" data-k="b" data-regime="presumido" data-iss="0">
+  <article class="cen" data-k="c" data-regime="real" data-tipo="serv">
     <span class="cota">Cenário 2</span>
-    <h2>Locação de bens no Lucro Presumido</h2>
-    <p class="sub">Sai PIS e Cofins de 3,65%. Locação de bem móvel não tem ISS.</p>
-    <p class="nota-preco"><span class="t">Preço na nota em 2027</span><b id="n-b">—</b><span class="var" id="v-b"></span></p>
-    <p class="comp" id="c-b"></p>
-    <table>
-      <caption>Quanto custa para quem compra, depois do crédito</caption>
-      <thead><tr><th scope="col">Quem compra</th><th scope="col">Hoje</th><th scope="col">2027</th><th scope="col">Diferença</th></tr></thead>
-      <tbody id="t-b"></tbody>
-    </table>
-  </article>
-  <article class="cen" data-k="c" data-regime="real" data-iss="1">
-    <span class="cota">Cenário 3</span>
     <h2>Serviço no Lucro Real</h2>
     <p class="sub">Sai PIS e Cofins de 9,25%. O ISS continua.</p>
     <p class="nota-preco"><span class="t">Preço na nota em 2027</span><b id="n-c">—</b><span class="var" id="v-c"></span></p>
@@ -175,8 +170,22 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding:28px 0 40px;colo
       <thead><tr><th scope="col">Quem compra</th><th scope="col">Hoje</th><th scope="col">2027</th><th scope="col">Diferença</th></tr></thead>
       <tbody id="t-c"></tbody>
     </table>
+    <p class="leitura" id="l-c" hidden></p>
   </article>
-  <article class="cen" data-k="d" data-regime="real" data-iss="0">
+  <article class="cen" data-k="b" data-regime="presumido" data-tipo="loc">
+    <span class="cota">Cenário 3</span>
+    <h2>Locação de bens no Lucro Presumido</h2>
+    <p class="sub">Sai PIS e Cofins de 3,65%. Locação de bem móvel não tem ISS.</p>
+    <p class="nota-preco"><span class="t">Preço na nota em 2027</span><b id="n-b">—</b><span class="var" id="v-b"></span></p>
+    <p class="comp" id="c-b"></p>
+    <table>
+      <caption>Quanto custa para quem compra, depois do crédito</caption>
+      <thead><tr><th scope="col">Quem compra</th><th scope="col">Hoje</th><th scope="col">2027</th><th scope="col">Diferença</th></tr></thead>
+      <tbody id="t-b"></tbody>
+    </table>
+    <p class="leitura" id="l-b" hidden></p>
+  </article>
+  <article class="cen" data-k="d" data-regime="real" data-tipo="loc">
     <span class="cota">Cenário 4</span>
     <h2>Locação de bens no Lucro Real</h2>
     <p class="sub">Sai PIS e Cofins de 9,25%. Locação de bem móvel não tem ISS.</p>
@@ -187,6 +196,33 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding:28px 0 40px;colo
       <thead><tr><th scope="col">Quem compra</th><th scope="col">Hoje</th><th scope="col">2027</th><th scope="col">Diferença</th></tr></thead>
       <tbody id="t-d"></tbody>
     </table>
+    <p class="leitura" id="l-d" hidden></p>
+  </article>
+  <article class="cen" data-k="e" data-regime="presumido" data-tipo="merc">
+    <span class="cota">Cenário 5</span>
+    <h2>Venda de mercadoria no Lucro Presumido</h2>
+    <p class="sub">Sai PIS e Cofins de 3,65%. O ICMS continua.</p>
+    <p class="nota-preco"><span class="t">Preço na nota em 2027</span><b id="n-e">—</b><span class="var" id="v-e"></span></p>
+    <p class="comp" id="c-e"></p>
+    <table>
+      <caption>Quanto custa para quem compra, depois do crédito</caption>
+      <thead><tr><th scope="col">Quem compra</th><th scope="col">Hoje</th><th scope="col">2027</th><th scope="col">Diferença</th></tr></thead>
+      <tbody id="t-e"></tbody>
+    </table>
+    <p class="leitura" id="l-e" hidden></p>
+  </article>
+  <article class="cen" data-k="f" data-regime="real" data-tipo="merc">
+    <span class="cota">Cenário 6</span>
+    <h2>Venda de mercadoria no Lucro Real</h2>
+    <p class="sub">Sai PIS e Cofins de 9,25%. O ICMS continua.</p>
+    <p class="nota-preco"><span class="t">Preço na nota em 2027</span><b id="n-f">—</b><span class="var" id="v-f"></span></p>
+    <p class="comp" id="c-f"></p>
+    <table>
+      <caption>Quanto custa para quem compra, depois do crédito</caption>
+      <thead><tr><th scope="col">Quem compra</th><th scope="col">Hoje</th><th scope="col">2027</th><th scope="col">Diferença</th></tr></thead>
+      <tbody id="t-f"></tbody>
+    </table>
+    <p class="leitura" id="l-f" hidden></p>
   </article>
 </section>
 
@@ -195,7 +231,7 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding:28px 0 40px;colo
   <a class="btn btn-sec" href="/#reforma">Voltar ao site</a>
 </div>
 
-<p class="nota">Como a conta é feita: o preço de 2027 mantém o que a empresa recebe hoje depois de ISS, PIS e Cofins. PIS e Cofins saem do preço: 3,65% no Lucro Presumido e 9,25% no Lucro Real. O ISS continua por dentro até 2028 e fica fora da base da CBS. A CBS e o IBS entram por fora, destacados na nota, e quem compra fora do Simples toma crédito deles. No Lucro Real, o crédito de PIS e Cofins das compras da própria empresa vira crédito de CBS, e a conta considera que um troca o outro. Quem vende pelo Simples Nacional segue no DAS em 2027 e não entra nesses cenários. A alíquota de cada produto ou serviço pode ter redução; a tabela de cada item é refeita com o seu contador.</p>
+<p class="nota">Como a conta é feita: o preço de 2027 mantém o que a empresa recebe hoje depois de ISS ou ICMS, PIS e Cofins. PIS e Cofins saem do preço: 3,65% no Lucro Presumido e 9,25% no Lucro Real. O ISS e o ICMS continuam por dentro até 2028 e ficam fora da base da CBS (LC 214, art. 12). Na mercadoria, o PIS e a Cofins de hoje já são calculados sem o ICMS, e a empresa que compra para revender toma crédito do ICMS antes e depois. Na indústria, o IPI vai a zero em 2027 para quase todos os produtos e não entra nesta conta. A CBS e o IBS entram por fora, destacados na nota, e quem compra fora do Simples toma crédito deles. No Lucro Real, o crédito de PIS e Cofins das compras da própria empresa vira crédito de CBS, e a conta considera que um troca o outro. Quem vende pelo Simples Nacional segue no DAS em 2027 e não entra nesses cenários. A alíquota de cada produto ou serviço pode ter redução; a tabela de cada item é refeita com o seu contador.</p>
 
 </main>
 <footer><div class="wrap rp">
@@ -208,18 +244,22 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding:28px 0 40px;colo
 /* ==== MOTOR CBS 2027 ==== */
 var CBS27 = 0.104, IBS27 = 0.001, PISCOF = { presumido: 0.0365, real: 0.0925 }, CRED_REAL_HOJE = 0.0925;
 function r2(x) { return Math.round((x + 1e-9) * 100) / 100; }
-function cenario(preco, iss, regime, creditoReal) {
-  var liquido = r2(preco * (1 - iss - PISCOF[regime]));
-  var bruto = iss > 0 ? r2(liquido / (1 - iss)) : liquido;
+/* tipo: 'serv' (ISS por dentro), 'loc' (sem ISS) ou 'merc' (ICMS por dentro, fora da base do PIS/Cofins).
+   imp: alíquota do ISS ou do ICMS. creditoReal: a compra dá crédito hoje (insumo, revenda, aluguel de máquina). */
+function cenario(preco, imp, regime, creditoReal, tipo) {
+  var merc = tipo === 'merc';
+  var liquido = merc ? r2(preco * (1 - imp) * (1 - PISCOF[regime])) : r2(preco * (1 - imp - PISCOF[regime]));
+  var bruto = imp > 0 ? r2(liquido / (1 - imp)) : liquido;
   var cbs = r2(liquido * CBS27), ibs = r2(liquido * IBS27), trib = r2(cbs + ibs);
-  var nota = r2(bruto + trib);
-  var realHoje = creditoReal ? r2(preco * (1 - CRED_REAL_HOJE)) : preco;
+  var nota = r2(bruto + trib), dentro = r2(bruto - liquido);
+  var icmsHoje = merc && creditoReal ? r2(preco * imp) : 0, icms27 = merc && creditoReal ? dentro : 0;
+  var realHoje = creditoReal ? r2(preco - icmsHoje - (preco - icmsHoje) * CRED_REAL_HOJE) : preco;
   return {
-    liquido: liquido, bruto: bruto, iss: r2(bruto - liquido), cbs: cbs, ibs: ibs, trib: trib, nota: nota,
+    liquido: liquido, bruto: bruto, iss: dentro, dentro: dentro, cbs: cbs, ibs: ibs, trib: trib, nota: nota,
     compra: [
       { quem: 'Pessoa física e Simples', hoje: preco, depois: nota },
-      { quem: 'Lucro Presumido', hoje: preco, depois: r2(nota - trib) },
-      { quem: 'Lucro Real', hoje: realHoje, depois: r2(nota - trib) }
+      { quem: 'Lucro Presumido', hoje: r2(preco - icmsHoje), depois: r2(nota - trib - icms27) },
+      { quem: 'Lucro Real', hoje: realHoje, depois: r2(nota - trib - icms27) }
     ]
   };
 }
@@ -235,28 +275,33 @@ function cenario(preco, iss, regime, creditoReal) {
   function el(id) { return document.getElementById(id); }
   function erro(id, msg) { var p = el('erro-' + id); p.textContent = msg || ''; p.hidden = !msg; }
   var ultimo = null;
-  function tela(art, preco, iss) {
-    var k = art.getAttribute('data-k'), regime = art.getAttribute('data-regime'), temIss = art.getAttribute('data-iss') === '1';
-    var r = cenario(preco, temIss ? iss : 0, regime, cred);
+  function tela(art, preco, iss, icms) {
+    var k = art.getAttribute('data-k'), regime = art.getAttribute('data-regime'), tipo = art.getAttribute('data-tipo');
+    var imp = tipo === 'serv' ? iss : (tipo === 'merc' ? icms : 0);
+    var r = cenario(preco, imp, regime, cred, tipo);
     var v = (r.nota / preco - 1) * 100;
     el('n-' + k).textContent = reais(r.nota);
     el('v-' + k).textContent = Math.abs(v) < 0.005 ? 'igual a hoje' : sinal(v, pct(Math.abs(v))) + ' sobre hoje';
-    el('c-' + k).textContent = reais(r.bruto) + ' de preço' + (temIss ? ', com ' + reais(r.iss) + ' de ISS dentro,' : '') + ' e ' + reais(r.trib) + ' de CBS e IBS destacados.';
+    el('c-' + k).textContent = reais(r.bruto) + ' de preço' + (imp > 0 ? ', com ' + reais(r.dentro) + (tipo === 'merc' ? ' de ICMS' : ' de ISS') + ' dentro,' : '') + ' e ' + reais(r.trib) + ' de CBS e IBS destacados.';
     el('t-' + k).innerHTML = r.compra.map(function (c) {
       var d = r2(c.depois - c.hoje), txt = Math.abs(d) < 0.005 ? 'igual' : sinal(d, reais(Math.abs(d)));
       return '<tr><td>' + c.quem + '</td><td>' + reais(c.hoje) + '</td><td>' + reais(c.depois) + '</td><td class="dif' + (d < -0.004 ? ' cai' : '') + '">' + txt + '</td></tr>';
     }).join('');
+    var l = el('l-' + k);
+    if (tipo === 'merc' && cred && imp > 0) { l.textContent = 'Na empresa que compra para revender, o ICMS da nota é crédito: ' + reais(r2(preco * imp)) + ' hoje e ' + reais(r.dentro) + ' em 2027. A tabela já desconta.'; l.hidden = false; }
+    else { l.textContent = ''; l.hidden = true; }
     return r;
   }
   function limpar() {
     [].forEach.call(document.querySelectorAll('.cen'), function (a) { var k = a.getAttribute('data-k'); el('n-' + k).textContent = '\u2014'; el('v-' + k).textContent = ''; el('c-' + k).textContent = ''; el('t-' + k).innerHTML = ''; });
   }
   function conta() {
-    var p = numBR(el('preco').value), s = numBR(el('iss').value), ok = true;
+    var p = numBR(el('preco').value), s = numBR(el('iss').value), m = numBR(el('icms').value), ok = true;
     if (!(p >= 0.01 && p <= 100000000)) { erro('preco', 'Informe o preço de hoje, em reais.'); ok = false; } else erro('preco');
     if (!(s >= 2 && s <= 5)) { erro('iss', 'O ISS vai de 2% a 5%.'); ok = false; } else erro('iss');
+    if (!(m >= 0 && m <= 35 && String(el('icms').value).trim() !== '')) { erro('icms', 'Informe o ICMS da venda, de 0% a 35%.'); ok = false; } else erro('icms');
     if (!ok) { limpar(); zap(null); return; }
-    [].forEach.call(document.querySelectorAll('.cen'), function (a) { tela(a, p, s / 100); });
+    [].forEach.call(document.querySelectorAll('.cen'), function (a) { tela(a, p, s / 100, m / 100); });
     zap(p);
   }
   function zap(p) {
@@ -266,6 +311,7 @@ function cenario(preco, iss, regime, creditoReal) {
   }
   el('preco').addEventListener('input', conta);
   el('iss').addEventListener('input', conta);
+  el('icms').addEventListener('input', conta);
   [].forEach.call(document.querySelectorAll('[data-cred]'), function (b) {
     b.addEventListener('click', function () {
       cred = b.getAttribute('data-cred') === '1';
