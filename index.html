@@ -518,7 +518,7 @@ body .consent button,body .consent button.sim{border-radius:0;background:transpa
       </ul>
       <div class="agora sobe" style="--d:5"><span class="mono">Agora</span>
         <a href="/precificacao-2027.html"><b class="js-cbs-n">01/2027</b> <span class="js-cbs-t">a CBS começa a valer</span> <i aria-hidden="true">→</i></a>
-        <a href="/escala-6x1.html"><b class="js-6x1-n">12/2026</b> <span class="js-6x1-t">duas folgas e 42 horas</span> <i aria-hidden="true">→</i></a></div>
+        <a href="/escala-6x1.html"><b class="js-6x1-n">42 h</b> <span class="js-6x1-t">já valendo a nova jornada, com duas folgas; 40 h em 12/2027</span> <i aria-hidden="true">→</i></a></div>
     </div>
     <figure class="arte" aria-hidden="true">
       <svg id="prisma" viewBox="0 50 560 510"></svg>
@@ -719,15 +719,15 @@ body .consent button,body .consent button.sim{border-radius:0;background:transpa
     <div class="regua rv"><b>07</b> Fim da escala 6x1</div>
     <div class="dupla">
       <div class="rv">
-        <div class="conta js-6x1-n">12/2026</div>
-        <span class="conta-tx js-6x1-t">duas folgas e 42 horas</span>
+        <div class="conta js-6x1-n">42 h</div>
+        <span class="conta-tx js-6x1-t">já valendo a nova jornada, com duas folgas; 40 h em 12/2027</span>
       </div>
       <div class="rv" style="--d:1">
         <h2>Escala e folha para o <b>fim da 6x1</b></h2>
-        <p class="texto">A Emenda Constitucional 141, publicada em 16/10/2026, muda a jornada em duas etapas e proíbe reduzir salário. Em dezembro de 2026 entram as duas folgas por semana e o teto de 42 horas. Em dezembro de 2027 o teto cai para 40 horas.</p>
+        <p class="texto">A Emenda Constitucional 141, publicada em 16/10/2026, muda a jornada em duas etapas e proíbe reduzir salário. Desde 16/12/2026 já valem as duas folgas por semana e o teto de 42 horas. Em dezembro de 2027 o teto cai para 40 horas.</p>
         <div class="numeros6">
-          <div><b>+4,8%</b><span>no custo da hora de quem tem 44 horas hoje, na etapa de 42 horas</span></div>
-          <div><b>+10,0%</b><span>no custo da hora de quem tem 44 horas hoje, na etapa de 40 horas</span></div>
+          <div><b>+4,8%</b><span>no custo da hora de quem tinha 44 horas, na etapa de 42 horas</span></div>
+          <div><b>+10,0%</b><span>no custo da hora de quem tinha 44 horas, na etapa de 40 horas</span></div>
         </div>
         <p class="texto">O salário é o mesmo e as horas diminuem. Numa semana de cinco dias de trabalho, as 42 horas dão 8h24 por dia. Pela liminar do STF de 12/11/2026, a empresa que não fechou acordo ou convenção coletiva até 15/12/2026 pode usar esse dia de 8h24 até 15/12/2027, sem pagar hora extra pelos 24 minutos.</p>
         <p class="texto">A escala de cada função é refeita com a folha nova. O <b>Simulador Fim da 6x1</b> compara cinco saídas para a sua operação: fechar um dia, reduzir horas, hora extra, contratar e reajustar o preço.</p>
@@ -737,7 +737,7 @@ body .consent button,body .consent button.sim{border-radius:0;background:transpa
     </div>
 
     <figure class="semana rv" id="semana">
-      <svg id="semana-svg" viewBox="0 0 760 330" role="img" aria-label="Exemplo de semana: na 6x1 são seis dias e 44 horas; na 5x2 são cinco dias, com 42 horas a partir de dezembro de 2026 e 40 horas a partir de dezembro de 2027."></svg>
+      <svg id="semana-svg" viewBox="0 0 760 330" role="img" aria-label="Exemplo de semana: na 6x1 eram seis dias e 44 horas; na 5x2 são cinco dias, com 42 horas desde dezembro de 2026 e 40 horas a partir de dezembro de 2027."></svg>
       <figcaption class="legenda"><span><i class="h"></i>horas trabalhadas</span><span><i class="f"></i>folga</span><span>Escala ilustrativa, folgas no sábado e no domingo</span></figcaption>
     </figure>
     <p class="nota rv" style="margin-top:28px">Convenção ou acordo coletivo pode compensar folgas e ampliar o dia na etapa de 42 horas. Lei complementar ainda pode trazer regras de adaptação para micro e pequena empresa. A conferência de folha não substitui o seu escritório contábil: dá a você o controle sobre o que ele entrega.</p>
@@ -922,7 +922,7 @@ body .consent button,body .consent button.sim{border-radius:0;background:transpa
   function escreve(cls, n, t) { $$('.' + cls + '-n').forEach(function (e) { e.textContent = n; }); $$('.' + cls + '-t').forEach(function (e) { e.textContent = t; }); }
   if (dC > 0) { var c1 = conta(dC); escreve('js-cbs', c1.n, c1.u + ' para a CBS começar a valer'); } else escreve('js-cbs', '2027', 'a CBS já está valendo');
   if (d1 > 0) { var c2 = conta(d1); escreve('js-6x1', c2.n, c2.u + ' para as duas folgas e as 42 horas'); }
-  else if (d2 > 0) escreve('js-6x1', '42 h', 'por semana e duas folgas desde 16/12/2026; 40 h em 12/2027');
+  else if (d2 > 0) escreve('js-6x1', '42 h', 'já valendo a nova jornada, com duas folgas; 40 h em 12/2027');
   else escreve('js-6x1', '40 h', 'por semana desde 16/12/2027; duas folgas desde 16/12/2026');
 
   /* linha do tempo da Reforma: 2026 a 2033 em quatro colunas iguais */
@@ -1149,7 +1149,7 @@ body .consent button,body .consent button.sim{border-radius:0;background:transpa
   /* ===== planta da semana: 6x1 e 5x2 em elevação. No celular, rótulo em cima e colunas estreitas ===== */
   (function () {
     var s = $('#semana-svg'), dias = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'], larguraAtual = null;
-    var linhas = [['6x1 · hoje', '44 h', [8, 8, 8, 8, 8, 4, 0]], ['5x2 · dez/2026', '42 h', [8.4, 8.4, 8.4, 8.4, 8.4, 0, 0], 'com acordo'], ['5x2 · dez/2027', '40 h', [8, 8, 8, 8, 8, 0, 0]]];
+    var linhas = [['6x1 · antes', '44 h', [8, 8, 8, 8, 8, 4, 0]], ['5x2 · hoje', '42 h', [8.4, 8.4, 8.4, 8.4, 8.4, 0, 0], 'com acordo'], ['5x2 · dez/2027', '40 h', [8, 8, 8, 8, 8, 0, 0]]];
     function monta() {
       var estreito = innerWidth < 600;
       if (estreito === larguraAtual) return; larguraAtual = estreito;
