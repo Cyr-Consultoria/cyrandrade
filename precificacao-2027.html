@@ -32,6 +32,7 @@ input[type=text]:focus{outline:2px solid var(--azul);outline-offset:1px}
 .opcoes button:focus-visible{outline:2px solid var(--tx);outline-offset:2px}
 .erro{color:#F2A65A;font-size:.92rem;margin-top:6px}
 .res{margin-top:40px;border-top:1px solid var(--line-forte)}
+.cen p,.res .aviso{max-width:none}
 .res .aviso{margin:24px 0 0;font-size:1rem;color:var(--tx);max-width:640px}
 .cen{padding:28px 0;border-bottom:1px solid var(--line);min-width:0;max-width:640px;transition:opacity .2s}
 .cen.velho{opacity:.4}
@@ -78,8 +79,15 @@ details.nota p{margin:0 0 8px}
 .barra b{white-space:nowrap}
 @media screen and (min-width:1100px){
   main.wrap,.wrap.topo,.wrap.rp{max-width:1120px}
-  .simula{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:56px;align-items:start}
-  .simula .res{margin-top:0;position:sticky;top:24px}
+  .simula{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);grid-template-areas:"perg res" "fazer res";grid-template-rows:auto 1fr;column-gap:64px;align-items:start}
+  .simula form{grid-area:perg;max-width:none}
+  .simula .res{grid-area:res;margin-top:0;border-top:0}
+  .simula .res .aviso:not([hidden]){margin-top:0;padding-bottom:20px;border-bottom:1px solid var(--line)}
+  .simula .res .aviso+.aviso{padding-top:20px}
+  .simula .cen{max-width:none;padding-top:0;padding-bottom:32px;margin-bottom:32px}
+  .simula .aviso:not([hidden])~.cen:first-of-type{padding-top:24px}
+  .simula .fazer{grid-area:fazer;margin-top:48px;padding-top:28px;border-top:1px solid var(--line-forte)}
+  .regras,details.nota{max-width:none}
   .barra{display:none}
 }
 @media screen and (max-width:400px){table{font-size:.86rem}td+td,th+th{padding-left:6px}.opcoes button{flex:1 1 100%}}
@@ -191,7 +199,7 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding:28px 0 40px;colo
   </div>
   <div id="campo-cred">
     <span class="rot" id="rot-cred">Quando uma empresa compra de você, o que ela faz com a compra?</span>
-    <span class="dica">Hoje, a empresa só abate imposto da sua nota quando revende, fabrica ou usa a compra no trabalho dela. No Lucro Real, o aluguel de máquina usada na empresa também entra. Em 2027, a empresa fora do Simples abate a CBS da sua nota em quase toda compra, inclusive na do escritório.</span>
+    <span class="dica">Hoje, a empresa só abate imposto da sua nota quando revende, fabrica ou usa a compra no trabalho dela. No Lucro Real, o aluguel de máquina usada na empresa também entra. Em 2027, a empresa fora do Simples e a do Simples Híbrido abatem a CBS da sua nota em quase toda compra, inclusive na do escritório.</span>
     <div class="opcoes" role="group" aria-labelledby="rot-cred"><button type="button" data-cred="rev" aria-pressed="false">Revende ou usa para fabricar</button><button type="button" data-cred="trab" aria-pressed="true">Usa no trabalho dela: produção, obra ou serviço</button><button type="button" data-cred="adm" aria-pressed="false">Usa no escritório ou na administração</button><button type="button" data-cred="pf" aria-pressed="false">Vendo só para consumidor</button></div>
   </div>
 </form>
@@ -228,8 +236,6 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding:28px 0 40px;colo
     <p class="leitura" id="l-b"></p>
   </article>
 </section>
-</div>
-
 <div class="fazer" id="fazer">
   <h2>O que fazer agora</h2>
   <ol>
@@ -237,12 +243,13 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding:28px 0 40px;colo
     <li id="passo2">Refaça a sua tabela de preços antes de janeiro.</li>
     <li>Se quiser a tabela inteira refeita, me chame no WhatsApp.</li>
   </ol>
-</div>
-
 <div class="acoes">
   <a class="btn btn-prim azul" id="zap" href="#" target="_blank" rel="noopener">Quero a minha tabela refeita</a>
   <a class="btn btn-sec" href="/#reforma">Voltar ao site</a>
 </div>
+</div>
+</div>
+
 
 <section class="regras" aria-labelledby="h-regras">
   <h2 id="h-regras">As regras, uma a uma</h2>
@@ -258,6 +265,7 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding:28px 0 40px;colo
       <tr><td>Simples em 2027</td><td>O DAS fica igual; dentro dele, o PIS e a Cofins viram CBS e IBS</td><td>LC 214/2025, Anexos XVIII a XXII (novos Anexos I a V da LC 123)</td></tr>
       <tr><td>Simples Híbrido</td><td>A empresa do Simples pode pagar a CBS e o IBS fora do DAS, por semestre. A escolha é feita em setembro, para valer em janeiro, ou em março, para valer em julho. Para 2027, a próxima é em março, para valer em julho</td><td>LC 123, art. 13, §§ 9º a 11 (LC 227/2026)</td></tr>
       <tr><td>Quem compra do Simples</td><td>Abate só a CBS e o IBS que estão dentro do DAS. Do Simples Híbrido, abate tudo</td><td>LC 214/2025, art. 47, §9º; LC 123, art. 23, §§ 1º-A e 2º (o percentual vem informado na nota)</td></tr>
+      <tr><td>Quem está no Simples Híbrido e compra</td><td>Abate a CBS e o IBS da nota de quem vende, como a empresa fora do Simples. O ICMS e o ISS seguem no DAS e não entram</td><td>LC 214/2025, art. 41, §3º</td></tr>
     </tbody>
   </table>
 </section>
@@ -305,7 +313,8 @@ function cenario(preco, imp, regime, uso, tipo) {
     liquido: r2(L), preco: r2(precoSemCbs), imp27: r2(imp27), cbs: r2(L * CBS27), ibs: r2(L * IBS27), trib: r2(trib), nota: r2(nota),
     icmsHoje: r2(icmsHoje), icms27: r2(icms27),
     compra: [
-      { k: 'pf', quem: 'Consumidor ou empresa do Simples', hoje: r2(preco), depois: r2(nota) },
+      { k: 'pf', quem: 'Consumidor ou empresa do Simples como hoje', hoje: r2(preco), depois: r2(nota) },
+      { k: 'hib', quem: 'Empresa no Simples Híbrido', hoje: r2(preco), depois: r2(nota - trib) },
       { k: 'pres', quem: 'Empresa no Lucro Presumido', hoje: r2(preco - icmsHoje), depois: r2(empresa27) },
       { k: 'real', quem: 'Empresa no Lucro Real', hoje: r2(realHoje), depois: r2(empresa27) }
     ]
@@ -348,7 +357,8 @@ function simples(preco, rbt12, anexo, uso, tipo, hib) {
   return {
     faixa: d.faixa, aliq: d.a, liquido: r2(L), das: r2(dasV), trib: r2(trib), nota: r2(nota), dasHoje: r2(preco * d.a),
     compra: [
-      { k: 'pf', quem: 'Consumidor ou empresa do Simples', hoje: r2(preco), depois: r2(nota) },
+      { k: 'pf', quem: 'Consumidor ou empresa do Simples como hoje', hoje: r2(preco), depois: r2(nota) },
+      { k: 'hib', quem: 'Empresa no Simples Híbrido', hoje: r2(preco), depois: r2(depois) },
       { k: 'pres', quem: 'Empresa no Lucro Presumido', hoje: r2(preco), depois: r2(depois) },
       { k: 'real', quem: 'Empresa no Lucro Real', hoje: r2(preco - (credPis ? preco * CRED_REAL_HOJE : 0)), depois: r2(depois) }
     ]
@@ -359,7 +369,7 @@ function simples(preco, rbt12, anexo, uso, tipo, hib) {
 (function () {
   var ZAPNUM = '5532988431897';
   var TIPOS = {"serv": "Serviço", "loc": "Aluguel de máquina ou equipamento", "merc": "Venda de mercadoria"}, REGIMES = {"presumido": "Lucro Presumido", "real": "Lucro Real"}, CLIENTES = {"rev": "cliente empresa que revende ou fabrica", "trab": "cliente empresa que usa no trabalho", "adm": "cliente empresa que usa no escritório", "pf": "vendo só para consumidor"}, TRAB = {"serv": "Usa no trabalho dela: produção, obra ou serviço", "loc": "Usa no trabalho dela: produção, obra ou serviço", "merc": "Usa no serviço que ela presta"};
-  var SIMPLES = "Em 2027, a empresa do Simples tem duas opções: o Simples como hoje ou o Simples Híbrido. No Simples como hoje, a nota fica igual. No Híbrido, a CBS e o IBS saem do DAS e vêm somados na nota, e a empresa fora do Simples que compra de você abate tudo. A escolha vale por semestre e não pode ser desfeita nele. Quem não fez a opção em setembro de 2026 fica no Simples como hoje até junho de 2027. A opção feita em março de 2027 vale a partir de julho.", NAO_SEI = "Se você paga o imposto numa guia só, o DAS, marque Simples Nacional para ver a sua conta. Fora do Simples, veja abaixo os dois regimes e confirme o seu com o contador.", DICA_ANEXO = {"serv": "Está no extrato do seu DAS. O Anexo V vale para serviço técnico, como engenharia, consultoria e tecnologia, quando a folha de pagamento fica abaixo de 28% do faturamento. Na dúvida, marque o Anexo III.", "merc": "Revenda é o Anexo I. Quem fabrica o que vende está no Anexo II."};
+  var SIMPLES = "Em 2027, a empresa do Simples tem duas opções: o Simples como hoje ou o Simples Híbrido. No Simples como hoje, a nota fica igual. No Híbrido, a CBS e o IBS saem do DAS e vêm somados na nota, e a empresa fora do Simples ou no Híbrido que compra de você abate tudo. A escolha vale por semestre e não pode ser desfeita nele. Quem não fez a opção em setembro de 2026 fica no Simples como hoje até junho de 2027. A opção feita em março de 2027 vale a partir de julho.", NAO_SEI = "Se você paga o imposto numa guia só, o DAS, marque Simples Nacional para ver a sua conta. Fora do Simples, veja abaixo os dois regimes e confirme o seu com o contador.", DICA_ANEXO = {"serv": "Está no extrato do seu DAS. O Anexo V vale para serviço técnico, como engenharia, consultoria e tecnologia, quando a folha de pagamento fica abaixo de 28% do faturamento. Na dúvida, marque o Anexo III.", "merc": "Revenda é o Anexo I. Quem fabrica o que vende está no Anexo II."};
   var est = { tipo: 'serv', reg: 'presumido', cred: 'trab', anexo: 'III' };
   function numBR(t) { t = String(t || '').replace(/[^0-9,\.]/g, ''); if (t.indexOf(',') >= 0) t = t.replace(/\./g, '').replace(',', '.'); else t = t.replace(/\.(?=\d{3}(\D|$))/g, ''); return Number(t); }
   function reais(v) { return 'R$\u00a0' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
@@ -369,14 +379,22 @@ function simples(preco, rbt12, anexo, uso, tipo, hib) {
   function quanto(d, plural) { var v = plural ? 'pagam' : 'paga'; return Math.abs(d) < 0.005 ? v + ' o mesmo' : v + ' ' + reais(Math.abs(d)) + (d > 0 ? ' a mais' : ' a menos'); }
 
   /* Uma frase por empresa compradora, com o abatimento em reais. Tudo sai dos números já arredondados da tabela. */
-  function frase(quem, x, P, nota) {
+  function frase(quem, x, P, nota, pl) {
     var dd = r2(x.depois - x.hoje), abH = r2(P - x.hoje), ab27 = r2(nota - x.depois), dn = r2(nota - P);
-    var s = quem + ' ' + quanto(dd);
-    if (Math.abs(dd) < 0.005) return s + ': o que a nota sobe, ela abate.';
-    if (dd < 0) return s + ', porque em 2027 ela abate ' + reais(ab27) + ' da sua nota' + (abH < 0.005 ? ', e hoje não abate nada.' : ', e hoje abate ' + reais(abH) + '.');
-    if (dn > 0 && ab27 - abH > 0.004) return s + ': a nota sobe ' + reais(dn) + ' e ela abate só ' + reais(r2(ab27 - abH)) + ' a mais do que hoje.';
-    if (abH - ab27 > 0.004) return s + ', porque hoje ela abate ' + reais(abH) + ' da sua nota e em 2027 abate ' + reais(ab27) + '.';
+    var ab = pl ? 'elas abatem' : 'ela abate', s = quem + ' ' + quanto(dd, pl);
+    if (Math.abs(dd) < 0.005) return s + ': o que a nota sobe, ' + ab + '.';
+    if (dd < 0) return s + ', porque em 2027 ' + ab + ' ' + reais(ab27) + ' da sua nota' + (abH < 0.005 ? ', e hoje não ' + (pl ? 'abatem' : 'abate') + ' nada.' : ', e hoje ' + (pl ? 'abatem ' : 'abate ') + reais(abH) + '.');
+    if (dn > 0 && ab27 - abH > 0.004) return s + ': a nota sobe ' + reais(dn) + ' e ' + ab + ' só ' + reais(r2(ab27 - abH)) + ' a mais do que hoje.';
+    if (abH - ab27 > 0.004) return s + ', porque hoje ' + ab + ' ' + reais(abH) + ' da sua nota e em 2027 ' + (pl ? 'abatem ' : 'abate ') + reais(ab27) + '.';
     return s + '.';
+  }
+  /* Leitura da tabela: o Simples Híbrido e o Presumido juntos quando o número é o mesmo. */
+  function leitura(c, P, nota, dn) {
+    var h = c[1], p = c[2], f = 'O consumidor e a empresa do Simples como hoje ' + quanto(dn, true) + '. ';
+    f += (h.hoje === p.hoje && h.depois === p.depois)
+      ? frase('A empresa do Simples Híbrido e a do Lucro Presumido', p, P, nota, true)
+      : frase('A empresa do Simples Híbrido', h, P, nota) + ' ' + frase('A do Lucro Presumido', p, P, nota);
+    return f + ' ' + frase('A do Lucro Real', c[3], P, nota);
   }
 
   function tela(k, preco, imp, reg) {
@@ -404,8 +422,7 @@ function simples(preco, rbt12, anexo, uso, tipo, hib) {
     } else {
       el('tw-' + k).hidden = false;
       linhas(k, r.compra);
-      var f = 'O consumidor e a empresa do Simples ' + quanto(dn, true) + '. ' +
-        frase('A empresa do Lucro Presumido', r.compra[1], P, r.nota) + ' ' + frase('A do Lucro Real', r.compra[2], P, r.nota);
+      var f = leitura(r.compra, P, r.nota, dn);
       if (r.icmsHoje > 0) f += ' Na coluna Hoje, a empresa já tirou os ' + reais(r.icmsHoje) + ' de ICMS que abate.';
       el('l-' + k).textContent = f;
     }
@@ -427,8 +444,8 @@ function simples(preco, rbt12, anexo, uso, tipo, hib) {
     el('v-' + k).textContent = Math.abs(v) < 0.005 ? 'igual à nota de hoje' : pct(Math.abs(v), 2) + ' a mais que a nota de hoje';
     el('c-' + k).textContent = hib
       ? 'A nota de ' + reais(r.nota) + ' tem três partes. ' + reais(L) + ' ficam com você, como hoje. ' + reais(r.das) +
-        ' são do DAS, agora sem a CBS e o IBS. ' + reais(r.trib) + ' são de CBS e IBS, e a empresa fora do Simples que compra de você abate os ' + reais(r.trib) + '.'
-      : 'O DAS continua o mesmo. Dentro dele, ' + reais(r.trib) + ' passam a ser CBS e IBS, e é só isso que a empresa fora do Simples que compra de você abate da sua nota.';
+        ' são do DAS, agora sem a CBS e o IBS. ' + reais(r.trib) + ' são de CBS e IBS, e a empresa fora do Simples ou no Híbrido que compra de você abate os ' + reais(r.trib) + '.'
+      : 'O DAS continua o mesmo. Dentro dele, ' + reais(r.trib) + ' passam a ser CBS e IBS, e é só isso que a empresa fora do Simples ou no Híbrido que compra de você abate da sua nota.';
     var dn = r2(r.nota - P);
     if (uso === 'pf') {
       el('tw-' + k).hidden = true;
@@ -436,8 +453,7 @@ function simples(preco, rbt12, anexo, uso, tipo, hib) {
     } else {
       el('tw-' + k).hidden = false;
       linhas(k, r.compra);
-      el('l-' + k).textContent = 'O consumidor e a empresa do Simples ' + quanto(dn, true) + '. ' +
-        frase('A empresa do Lucro Presumido', r.compra[1], P, r.nota) + ' ' + frase('A do Lucro Real', r.compra[2], P, r.nota);
+      el('l-' + k).textContent = leitura(r.compra, P, r.nota, dn);
     }
     if (k === 'b') el('barra-n').textContent = reais(r.nota);
     return r;
