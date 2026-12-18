@@ -58,6 +58,18 @@ td.dif.cai{color:var(--azul-tx)}
 details.nota{font-size:.92rem;color:var(--tx3);margin-top:28px;max-width:66ch;border-top:1px solid var(--line)}
 details.nota summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font:600 .95rem/1.3 var(--fm);color:var(--tx2)}
 details.nota p{margin:0 0 8px}
+.regras{margin-top:40px;max-width:900px}
+.regras h2{font:600 1.2rem/1.3 var(--fm);color:var(--tx);margin:0 0 10px}
+.regras th,.regras td{white-space:normal;text-align:left;vertical-align:top;padding:10px 12px 10px 0;font-size:.92rem}
+.regras td:first-child{color:var(--tx);font-weight:600}
+.regras td{color:var(--tx2)}
+@media screen and (max-width:640px){
+  .regras thead{display:none}
+  .regras tr{display:block;border-top:1px solid var(--line);padding:10px 0}
+  .regras td{display:block;border:0;padding:2px 0}
+  .regras td:last-child{color:var(--tx3);font-size:.86rem}
+  .regras td:last-child::before{content:'Fonte: '}
+}
 .btn-prim.azul{background:var(--azul-forte);color:#fff}
 .btn-prim.azul:hover{background:var(--azul)}
 .barra{position:fixed;left:0;right:0;bottom:0;z-index:40;min-height:52px;padding:10px 20px;display:flex;align-items:center;justify-content:center;
@@ -148,6 +160,17 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding:28px 0 40px;colo
     <span class="dica">Se você paga o imposto numa guia só, o DAS, a sua empresa está no Simples. Na dúvida, marque Não sei.</span>
     <div class="opcoes" role="group" aria-labelledby="rot-reg"><button type="button" data-reg="simples" aria-pressed="false">Simples Nacional</button><button type="button" data-reg="presumido" aria-pressed="true">Lucro Presumido</button><button type="button" data-reg="real" aria-pressed="false">Lucro Real</button><button type="button" data-reg="nao" aria-pressed="false">Não sei</button></div>
   </div>
+  <div id="campo-fat" hidden>
+    <label for="fat">Quanto a empresa faturou nos últimos 12 meses?</label>
+    <span class="dica">Troque pelo seu. Está no extrato do DAS, como receita dos últimos 12 meses. Até R$&nbsp;3,6 milhões.</span>
+    <div class="campo-num"><span class="un">R$</span><input type="text" id="fat" inputmode="decimal" autocomplete="off" value="180.000,00"></div>
+    <p class="erro" id="erro-fat" role="alert" hidden></p>
+  </div>
+  <div id="campo-anexo" hidden>
+    <span class="rot" id="rot-anexo">Em que anexo do Simples a sua empresa está?</span>
+    <span class="dica" id="dica-anexo"></span>
+    <div class="opcoes" role="group" aria-labelledby="rot-anexo"><button type="button" data-anexo="I" aria-pressed="false">Anexo I: revendo</button><button type="button" data-anexo="II" aria-pressed="false">Anexo II: fabrico</button><button type="button" data-anexo="III" aria-pressed="true">Anexo III: a maioria dos serviços</button><button type="button" data-anexo="IV" aria-pressed="false">Anexo IV: obra, limpeza, vigilância, advocacia</button><button type="button" data-anexo="V" aria-pressed="false">Anexo V: serviço técnico com folha baixa</button></div>
+  </div>
   <div id="campo-preco">
     <label for="preco">Preço de hoje</label>
     <span class="dica">O total da sua nota hoje, com imposto.</span>
@@ -175,6 +198,7 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding:28px 0 40px;colo
 
 <section class="res" id="res" aria-live="polite">
   <p class="aviso" id="aviso" hidden></p>
+  <p class="aviso" id="compara" hidden></p>
   <article class="cen" id="cen-a" hidden>
     <h2 id="h-a"></h2>
     <p class="sub" id="s-a"></p>
@@ -220,12 +244,31 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding:28px 0 40px;colo
   <a class="btn btn-sec" href="/#reforma">Voltar ao site</a>
 </div>
 
+<section class="regras" aria-labelledby="h-regras">
+  <h2 id="h-regras">As regras, uma a uma</h2>
+  <table>
+    <thead><tr><th scope="col">Ponto da conta</th><th scope="col">Pela lei</th><th scope="col">Fonte</th></tr></thead>
+    <tbody>
+      <tr><td>PIS e Cofins de hoje, no serviço</td><td>Calculados sem o ISS na base</td><td>STF, Tema 118 (RE 592.616), 21/10/2026, com repercussão geral</td></tr>
+      <tr><td>PIS e Cofins de hoje, na mercadoria</td><td>Calculados sem o ICMS na base</td><td>STF, Tema 69</td></tr>
+      <tr><td>Base da CBS e do IBS em 2027</td><td>Sem ISS, ICMS, PIS e Cofins</td><td>LC 214/2025, art. 12, §2º, V (2026 a 2032)</td></tr>
+      <tr><td>ICMS de 2027</td><td>Sobre a nota inteira, com a CBS dentro</td><td>SEF/MG, Consulta 020/2026. Entendimento do fisco, em discussão na Justiça</td></tr>
+      <tr><td>ISS de 2027</td><td>Sobre o preço do serviço, com a CBS dentro</td><td>LC 116, art. 7º. Não há exclusão em lei federal; São Paulo e Ponta Grossa já cobram assim</td></tr>
+      <tr><td>Aluguel de máquina</td><td>Sem ISS</td><td>Súmula Vinculante 31</td></tr>
+      <tr><td>Simples em 2027</td><td>O DAS fica igual; dentro dele, o PIS e a Cofins viram CBS e IBS</td><td>LC 214/2025, Anexos XVIII a XXII (novos Anexos I a V da LC 123)</td></tr>
+      <tr><td>Simples Híbrido</td><td>A empresa do Simples pode pagar a CBS e o IBS fora do DAS, por semestre. A escolha é feita em setembro, para valer em janeiro, ou em março, para valer em julho. Para 2027, a próxima é em março, para valer em julho</td><td>LC 123, art. 13, §§ 9º a 11 (LC 227/2026)</td></tr>
+      <tr><td>Quem compra do Simples</td><td>Abate só a CBS e o IBS que estão dentro do DAS. Do Simples Híbrido, abate tudo</td><td>LC 214/2025, art. 47, §9º; LC 123, art. 23, §§ 1º-A e 2º (o percentual vem informado na nota)</td></tr>
+    </tbody>
+  </table>
+</section>
+
 <details class="nota">
   <summary>Como a conta é feita (para o seu contador)</summary>
-  <p>O preço de 2027 mantém o que sobra para você hoje, depois de ISS ou ICMS, PIS e Cofins.</p>
+  <p>O preço de 2027 mantém o que sobra para você hoje, depois de ISS ou ICMS, PIS e Cofins. No Simples, o que sobra depois do DAS.</p>
   <p>O PIS e a Cofins de hoje são calculados sem o ISS e sem o ICMS dentro, como o STF decidiu (Temas 69 e 118). O STF ainda vai decidir a partir de quando vale a decisão sobre o ISS. Se o seu contador ainda calcula o PIS e a Cofins com o ISS dentro, a sua nota de 2027 sobe um pouco menos do que a conta mostra.</p>
   <p>A CBS e o IBS vêm somados na nota e, de 2026 a 2032, não são calculados sobre o ISS nem sobre o ICMS (LC 214, art. 12).</p>
-  <p>Em Minas, a Fazenda entende que a partir de 2027 o ICMS é calculado sobre a nota inteira, já com a CBS e o IBS (Consulta 020/2026). Esse ponto está em discussão na Justiça. A conta usa o entendimento da Fazenda. Se o seu município passar a calcular o ISS do mesmo jeito, a nota do serviço sobe cerca de R$ 0,50 a mais a cada R$ 100.</p>
+  <p>Em Minas, a Fazenda entende que a partir de 2027 o ICMS é calculado sobre a nota inteira, já com a CBS e o IBS (Consulta 020/2026). Os municípios de São Paulo e de Ponta Grossa fazem o mesmo com o ISS. Os dois pontos estão em discussão na Justiça, e a conta segue o que os fiscos cobram. Se o seu município não calcular o ISS sobre a CBS, a nota do serviço fica cerca de R$ 0,50 menor a cada R$ 100.</p>
+  <p>No Simples Híbrido, o DAS fica sem a parte da CBS e do IBS, e os dois vêm somados na nota. A conta não inclui a CBS das suas compras, que no Híbrido você abate. Quem compra muito de fornecedor fora do Simples paga menos CBS do que a conta mostra. A faixa e o anexo seguem as tabelas do Simples de 2027, até R$ 3,6 milhões de faturamento. No Simples, o ICMS que o cliente abate da sua nota fica fora da conta. No Híbrido, a conta põe a CBS sobre o preço inteiro, inclusive a parte de ISS ou ICMS do DAS. A lei não diz. Se a Receita tirar essa parte, a nota cai cerca de R$ 0,20 a cada R$ 100. O aluguel de máquina paga o Anexo III sem a parte do ISS (LC 123, art. 18, §4º, V).</p>
   <p>O cliente abate o ICMS destacado na sua nota: 18% se ele está em Minas, na maior parte dos produtos; 12% ou 7% se está em outro estado; 4% no produto importado. Só abate quem é contribuinte do ICMS e compra para revender ou fabricar. Mercadoria com substituição tributária não entra nesta conta, porque a sua nota não tem ICMS próprio. Na venda a consumidor de outro estado, você paga também a diferença de alíquota, que a conta não inclui.</p>
   <p>Em 2027, o cliente abate a CBS da sua nota depois que ela é paga. Para a empresa que compra, a diferença pode demorar um pouco a aparecer.</p>
   <p>Quem vende no Lucro Presumido passa a abater em 2027 a CBS das próprias compras. Isso pode deixar o aumento menor do que a conta mostra.</p>
@@ -233,7 +276,7 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding:28px 0 40px;colo
   <p>A alíquota de cada produto ou serviço pode ter redução. As regras da Reforma Tributária continuam em regulamentação, e a tabela de cada item é refeita junto com o seu contador.</p>
 </details>
 
-<a class="barra" id="barra" href="#res" hidden><span id="barra-t">Nota em 2027:</span> <b id="barra-n"></b> <span aria-hidden="true">· ver a conta</span></a>
+<a class="barra" id="barra" href="#res" hidden><span id="barra-t">Nota em 2027:</span> <b id="barra-n"></b> <span aria-hidden="true" id="barra-v">· ver a conta</span></a>
 
 </main>
 <footer><div class="wrap rp">
@@ -250,7 +293,7 @@ function r2(x) { return Math.round((x + 1e-9) * 100) / 100; }
    uso (o que o cliente empresa faz com a compra): 'rev' revende ou fabrica; 'trab' usa no trabalho; 'adm' escritório; 'pf' só consumidor. */
 function cenario(preco, imp, regime, uso, tipo) {
   var pc = PISCOF[regime], t = CBS27 + IBS27, L, nota, imp27 = 0, precoSemCbs;
-  if (tipo === 'serv') { L = preco * (1 - imp) * (1 - pc); precoSemCbs = L / (1 - imp); imp27 = precoSemCbs - L; nota = precoSemCbs + L * t; }
+  if (tipo === 'serv') { L = preco * (1 - imp) * (1 - pc); nota = L * (1 + t) / (1 - imp); imp27 = nota * imp; precoSemCbs = nota - L * t; }
   else if (tipo === 'loc') { L = preco * (1 - pc); precoSemCbs = L; nota = L * (1 + t); }
   else { L = preco * (1 - imp) * (1 - pc); nota = L * (1 + t) / (1 - imp); imp27 = nota * imp; precoSemCbs = nota - L * t; }
   var trib = L * t, merc = tipo === 'merc', rev = merc && uso === 'rev';
@@ -268,13 +311,56 @@ function cenario(preco, imp, regime, uso, tipo) {
     ]
   };
 }
+/* Simples Nacional em 2027 e 2028 (LC 214, Anexos XVIII a XXII, que dão nova redação aos Anexos I a V da LC 123).
+   Faixas 1 a 5 (até R$ 3,6 milhões em 12 meses): nominal, dedução, parte da CBS e do IBS no DAS. */
+var SN27 = {
+  I:   { nom: [4, 7.3, 9.5, 10.7, 14.3], ded: [0, 5940, 13860, 22500, 87300], cbs: [15.33, 15.33, 15.33, 15.33, 15.33], ibs: [0.17, 0.17, 0.17, 0.17, 0.17] },
+  II:  { nom: [4.5, 7.8, 10, 11.2, 14.7], ded: [0, 5940, 13860, 22500, 85500], cbs: [13.85, 13.85, 13.85, 13.85, 13.85], ibs: [0.15, 0.15, 0.15, 0.15, 0.15] },
+  III: { nom: [6, 11.2, 13.5, 16, 21], ded: [0, 9360, 17640, 35640, 125640], cbs: [15.43, 16.91, 16.41, 16.41, 15.43], ibs: [0.17, 0.19, 0.19, 0.19, 0.17], teto: [14.92537, 23.20, 0.26] },
+  IV:  { nom: [4.5, 9, 10.2, 14, 22], ded: [0, 8100, 12420, 39780, 183780], cbs: [21.26, 24.73, 23.74, 22.75, 21.76], ibs: [0.24, 0.27, 0.26, 0.25, 0.24], teto: [12.5, 36.27, 0.40] },
+  V:   { nom: [15.5, 18, 19.5, 20.5, 23], ded: [0, 4500, 9900, 17100, 62100], cbs: [16.96, 16.96, 17.95, 18.94, 16.96], ibs: [0.19, 0.19, 0.20, 0.21, 0.19] }
+};
+var FAIXAS = [180000, 360000, 720000, 1800000, 3600000];
+/* Alíquota efetiva do DAS e a parte dele que é CBS e IBS, em fração do faturamento.
+   Na 5ª faixa dos Anexos III e IV, acima do teto, o ISS fica em 5% e a CBS e o IBS saem de (efetiva - 5%). */
+var ISS_III = [33.5, 32, 32.5, 32.5, 33.5];
+/* loc: locação de bens móveis vai no Anexo III deduzida a parcela do ISS (LC 123, art. 18, §4º, V). */
+function das(rbt12, anexo, loc) {
+  var A = SN27[anexo], f = 0;
+  while (f < 4 && rbt12 > FAIXAS[f]) f++;
+  var a = (rbt12 * A.nom[f] / 100 - A.ded[f]) / rbt12;
+  if (f === 0) a = A.nom[0] / 100;
+  var s = a * (A.cbs[f] + A.ibs[f]) / 100;
+  var teto = A.teto && f === 4 && a * 100 > A.teto[0];
+  if (teto) s = (a - 0.05) * (A.teto[1] + A.teto[2]) / 100;
+  if (loc) a = a - (teto ? 0.05 : a * ISS_III[f] / 100);
+  return { faixa: f + 1, a: a, s: s };
+}
+/* hib false: Simples como hoje (nota igual; quem compra abate a CBS e o IBS de dentro do DAS, LC 214, art. 47, §9º, II).
+   hib true: Simples Híbrido (LC 123, art. 13, §9º): CBS e IBS fora do DAS, sobre o preço sem eles; quem compra abate inteiro.
+   O DAS do Híbrido é a alíquota efetiva menos a parte da CBS e do IBS. A CBS das compras de quem vende fica fora da conta. */
+function simples(preco, rbt12, anexo, uso, tipo, hib) {
+  var d = das(rbt12, anexo, tipo === 'loc'), t = CBS27 + IBS27, L = preco * (1 - d.a), semCbs, nota, dasV, trib, cred27;
+  if (hib) { semCbs = L / (1 - (d.a - d.s)); dasV = semCbs * (d.a - d.s); trib = semCbs * t; nota = semCbs + trib; cred27 = trib; }
+  else { semCbs = preco; dasV = preco * d.a; trib = preco * d.s; nota = preco; cred27 = trib; }
+  var credPis = uso === 'rev' || uso === 'trab' || (tipo === 'loc' && uso === 'adm');
+  var depois = r2(nota) - r2(cred27);
+  return {
+    faixa: d.faixa, aliq: d.a, liquido: r2(L), das: r2(dasV), trib: r2(trib), nota: r2(nota), dasHoje: r2(preco * d.a),
+    compra: [
+      { k: 'pf', quem: 'Consumidor ou empresa do Simples', hoje: r2(preco), depois: r2(nota) },
+      { k: 'pres', quem: 'Empresa no Lucro Presumido', hoje: r2(preco), depois: r2(depois) },
+      { k: 'real', quem: 'Empresa no Lucro Real', hoje: r2(preco - (credPis ? preco * CRED_REAL_HOJE : 0)), depois: r2(depois) }
+    ]
+  };
+}
 /* ==== /MOTOR CBS 2027 ==== */
 
 (function () {
   var ZAPNUM = '5532988431897';
   var TIPOS = {"serv": "Serviço", "loc": "Aluguel de máquina ou equipamento", "merc": "Venda de mercadoria"}, REGIMES = {"presumido": "Lucro Presumido", "real": "Lucro Real"}, CLIENTES = {"rev": "cliente empresa que revende ou fabrica", "trab": "cliente empresa que usa no trabalho", "adm": "cliente empresa que usa no escritório", "pf": "vendo só para consumidor"}, TRAB = {"serv": "Usa no trabalho dela: produção, obra ou serviço", "loc": "Usa no trabalho dela: produção, obra ou serviço", "merc": "Usa no serviço que ela presta"};
-  var SIMPLES = "No Simples, a sua nota de 2027 fica igual à de hoje. O seu imposto continua todo no DAS. A diferença aparece para o seu cliente empresa: ele abate da sua nota menos imposto do que da nota de um fornecedor fora do Simples. Se você vende para empresa, peça ao seu contador quanto o seu cliente abate da sua nota.", NAO_SEI = "Se você paga o imposto numa guia só, o DAS, a sua empresa está no Simples, e a sua nota de 2027 fica igual à de hoje. Fora do Simples, veja abaixo os dois regimes e confirme o seu com o contador.";
-  var est = { tipo: 'serv', reg: 'presumido', cred: 'trab' };
+  var SIMPLES = "Em 2027, a empresa do Simples tem duas opções: o Simples como hoje ou o Simples Híbrido. No Simples como hoje, a nota fica igual. No Híbrido, a CBS e o IBS saem do DAS e vêm somados na nota, e a empresa fora do Simples que compra de você abate tudo. A escolha vale por semestre e não pode ser desfeita nele. Quem não fez a opção em setembro de 2026 fica no Simples como hoje até junho de 2027. A opção feita em março de 2027 vale a partir de julho.", NAO_SEI = "Se você paga o imposto numa guia só, o DAS, marque Simples Nacional para ver a sua conta. Fora do Simples, veja abaixo os dois regimes e confirme o seu com o contador.", DICA_ANEXO = {"serv": "Está no extrato do seu DAS. O Anexo V vale para serviço técnico, como engenharia, consultoria e tecnologia, quando a folha de pagamento fica abaixo de 28% do faturamento. Na dúvida, marque o Anexo III.", "merc": "Revenda é o Anexo I. Quem fabrica o que vende está no Anexo II."};
+  var est = { tipo: 'serv', reg: 'presumido', cred: 'trab', anexo: 'III' };
   function numBR(t) { t = String(t || '').replace(/[^0-9,\.]/g, ''); if (t.indexOf(',') >= 0) t = t.replace(/\./g, '').replace(',', '.'); else t = t.replace(/\.(?=\d{3}(\D|$))/g, ''); return Number(t); }
   function reais(v) { return 'R$\u00a0' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   function pct(v, c) { return v.toLocaleString('pt-BR', { minimumFractionDigits: c, maximumFractionDigits: 2 }) + '%'; }
@@ -289,6 +375,7 @@ function cenario(preco, imp, regime, uso, tipo) {
     if (Math.abs(dd) < 0.005) return s + ': o que a nota sobe, ela abate.';
     if (dd < 0) return s + ', porque em 2027 ela abate ' + reais(ab27) + ' da sua nota' + (abH < 0.005 ? ', e hoje não abate nada.' : ', e hoje abate ' + reais(abH) + '.');
     if (dn > 0 && ab27 - abH > 0.004) return s + ': a nota sobe ' + reais(dn) + ' e ela abate só ' + reais(r2(ab27 - abH)) + ' a mais do que hoje.';
+    if (abH - ab27 > 0.004) return s + ', porque hoje ela abate ' + reais(abH) + ' da sua nota e em 2027 abate ' + reais(ab27) + '.';
     return s + '.';
   }
 
@@ -298,6 +385,7 @@ function cenario(preco, imp, regime, uso, tipo) {
     var P = r2(preco), L = r.liquido, impHoje = tipo === 'loc' ? 0 : r2(preco * imp), pis = r2(P - L - impHoje);
     var nome = tipo === 'serv' ? 'ISS' : 'ICMS', i27 = r2(r.nota - L - r.trib);
     var card = el('cen-' + k);
+    el('s-' + k).hidden = false;
     card.hidden = false; card.classList.remove('velho');
     el('h-' + k).textContent = TIPOS[tipo] + ' no ' + REGIMES[reg];
     el('s-' + k).textContent = 'Hoje, da sua nota de ' + reais(P) + ', ficam com você ' + reais(L) + '. O resto é ' +
@@ -307,7 +395,7 @@ function cenario(preco, imp, regime, uso, tipo) {
     el('v-' + k).textContent = Math.abs(v) < 0.005 ? 'igual à nota de hoje' : pct(Math.abs(v), 2) + (v > 0 ? ' a mais' : ' a menos') + ' que a nota de hoje';
     el('c-' + k).textContent = 'Em 2027, o PIS e a Cofins saem. A nota de ' + reais(r.nota) + ' tem ' + (i27 > 0 ? 'três' : 'duas') + ' partes. ' +
       reais(L) + ' ficam com você, como hoje. ' +
-      (i27 > 0 ? reais(i27) + ' são de ' + nome + (tipo === 'merc' ? ', que a Fazenda de Minas passa a calcular sobre a nota inteira' : '') + '. ' : '') +
+      (i27 > 0 ? reais(i27) + ' são de ' + nome + (tipo === 'merc' ? ', que a Fazenda de Minas passa a calcular sobre a nota inteira' : ': os mesmos ' + pct(imp * 100, 0) + ', agora calculados também sobre a CBS e o IBS') + '. ' : '') +
       reais(r.trib) + ' são de CBS e IBS, 10,5% do que fica com você.';
     var dn = r2(r.nota - P);
     if (uso === 'pf') {
@@ -315,17 +403,52 @@ function cenario(preco, imp, regime, uso, tipo) {
       el('l-' + k).textContent = 'O seu cliente ' + quanto(dn) + '.';
     } else {
       el('tw-' + k).hidden = false;
-      el('t-' + k).innerHTML = r.compra.map(function (x) {
-        var dd = r2(x.depois - x.hoje);
-        var txt = Math.abs(dd) < 0.005 ? 'igual' : (dd > 0 ? '+' : '\u2212') + reais(Math.abs(dd));
-        return '<tr><td>' + x.quem + '</td><td>' + reais(x.hoje) + '</td><td>' + reais(x.depois) + '</td><td class="dif' + (dd < -0.004 ? ' cai' : '') + '">' + txt + '</td></tr>';
-      }).join('');
+      linhas(k, r.compra);
       var f = 'O consumidor e a empresa do Simples ' + quanto(dn, true) + '. ' +
         frase('A empresa do Lucro Presumido', r.compra[1], P, r.nota) + ' ' + frase('A do Lucro Real', r.compra[2], P, r.nota);
       if (r.icmsHoje > 0) f += ' Na coluna Hoje, a empresa já tirou os ' + reais(r.icmsHoje) + ' de ICMS que abate.';
       el('l-' + k).textContent = f;
     }
     if (k === 'a') el('barra-n').textContent = reais(r.nota);
+  }
+
+  /* Simples: cartão a = como hoje; cartão b = Simples Híbrido. */
+  function telaS(k, P, fat, hib) {
+    var tipo = est.tipo, uso = est.cred, anexo = tipo === 'loc' ? 'III' : est.anexo;
+    var r = simples(P, fat, anexo, uso, tipo, hib), L = r.liquido;
+    var card = el('cen-' + k);
+    card.hidden = false; card.classList.remove('velho');
+    el('h-' + k).textContent = TIPOS[tipo] + (hib ? ' no Simples Híbrido' : ' no Simples, como hoje');
+    el('s-' + k).hidden = hib;
+    el('s-' + k).textContent = 'Hoje, da sua nota de ' + reais(P) + ', ficam com você ' + reais(L) + '. O resto, ' + reais(r2(P - L)) +
+      ', é o DAS: ' + pct(r2(r.aliq * 10000) / 100, 2) + ' na ' + r.faixa + 'ª faixa do Anexo ' + anexo + (tipo === 'loc' ? ', sem a parte do ISS' : '') + '.';
+    el('n-' + k).textContent = reais(r.nota);
+    var v = (r.nota / P - 1) * 100;
+    el('v-' + k).textContent = Math.abs(v) < 0.005 ? 'igual à nota de hoje' : pct(Math.abs(v), 2) + ' a mais que a nota de hoje';
+    el('c-' + k).textContent = hib
+      ? 'A nota de ' + reais(r.nota) + ' tem três partes. ' + reais(L) + ' ficam com você, como hoje. ' + reais(r.das) +
+        ' são do DAS, agora sem a CBS e o IBS. ' + reais(r.trib) + ' são de CBS e IBS, e a empresa fora do Simples que compra de você abate os ' + reais(r.trib) + '.'
+      : 'O DAS continua o mesmo. Dentro dele, ' + reais(r.trib) + ' passam a ser CBS e IBS, e é só isso que a empresa fora do Simples que compra de você abate da sua nota.';
+    var dn = r2(r.nota - P);
+    if (uso === 'pf') {
+      el('tw-' + k).hidden = true;
+      el('l-' + k).textContent = 'O seu cliente ' + quanto(dn) + '.';
+    } else {
+      el('tw-' + k).hidden = false;
+      linhas(k, r.compra);
+      el('l-' + k).textContent = 'O consumidor e a empresa do Simples ' + quanto(dn, true) + '. ' +
+        frase('A empresa do Lucro Presumido', r.compra[1], P, r.nota) + ' ' + frase('A do Lucro Real', r.compra[2], P, r.nota);
+    }
+    if (k === 'b') el('barra-n').textContent = reais(r.nota);
+    return r;
+  }
+
+  function linhas(k, compra) {
+    el('t-' + k).innerHTML = compra.map(function (x) {
+      var dd = r2(x.depois - x.hoje);
+      var txt = Math.abs(dd) < 0.005 ? 'igual' : (dd > 0 ? '+' : '\u2212') + reais(Math.abs(dd));
+      return '<tr><td>' + x.quem + '</td><td>' + reais(x.hoje) + '</td><td>' + reais(x.depois) + '</td><td class="dif' + (dd < -0.004 ? ' cai' : '') + '">' + txt + '</td></tr>';
+    }).join('');
   }
 
   function some(k) { el('cen-' + k).hidden = true; }
@@ -340,23 +463,47 @@ function cenario(preco, imp, regime, uso, tipo) {
     [].forEach.call(document.querySelectorAll('[data-cred]'), function (o) { o.setAttribute('aria-pressed', String(o.getAttribute('data-cred') === est.cred)); });
   }
 
+  /* Anexo: serviço III, IV ou V; mercadoria I ou II; aluguel de máquina é sempre Anexo III (sem pergunta). */
+  function anexos() {
+    var ok = { serv: ['III', 'IV', 'V'], merc: ['I', 'II'], loc: ['III'] }[est.tipo];
+    [].forEach.call(document.querySelectorAll('[data-anexo]'), function (b) { b.hidden = ok.indexOf(b.getAttribute('data-anexo')) < 0; });
+    if (ok.indexOf(est.anexo) < 0) est.anexo = ok[0];
+    [].forEach.call(document.querySelectorAll('[data-anexo]'), function (o) { o.setAttribute('aria-pressed', String(o.getAttribute('data-anexo') === est.anexo)); });
+    el('dica-anexo').textContent = DICA_ANEXO[est.tipo] || '';
+  }
+
   function conta() {
     var simples = est.reg === 'simples';
-    usos();
-    el('campo-preco').hidden = simples;
+    usos(); anexos();
+    el('campo-fat').hidden = !simples;
+    el('campo-anexo').hidden = !simples || est.tipo === 'loc';
     el('campo-iss').hidden = simples || est.tipo !== 'serv';
     el('campo-icms').hidden = simples || est.tipo !== 'merc';
-    el('campo-cred').hidden = simples;
-    el('passo2').textContent = simples ? 'Veja quanto da sua venda é para empresa.' : 'Refaça a sua tabela de preços antes de janeiro.';
+    el('passo2').textContent = simples ? 'Com o seu contador, decida até março de 2027 se passa ao Híbrido em julho.' : 'Refaça a sua tabela de preços antes de janeiro.';
     var aviso = el('aviso');
-    if (simples) {
-      some('a'); some('b'); erro('preco'); erro('iss'); erro('icms');
-      aviso.textContent = SIMPLES; aviso.hidden = false; zap(null, 0); barra(); return;
-    }
     var bruto = el('preco').value, p = numBR(bruto), ok = true, imp = 0;
     if (/-/.test(bruto) || !(p >= 0.01)) { erro('preco', 'Digite o preço de hoje, em reais.'); ok = false; }
     else if (p > 100000000) { erro('preco', 'Esse valor passa de R$ 100 milhões. Confira os zeros.'); ok = false; }
     else erro('preco');
+    if (simples) {
+      erro('iss'); erro('icms');
+      var fb = el('fat').value, fat = numBR(fb);
+      if (/-/.test(fb) || !(fat >= 1)) { erro('fat', 'Digite o faturamento dos últimos 12 meses, em reais.'); ok = false; }
+      else if (fat > 3600000) { erro('fat', 'Acima de R$ 3,6 milhões, o ICMS, o ISS e o IBS saem do DAS e a conta é outra. Acima de R$ 4,8 milhões, a empresa sai do Simples. Me chame no WhatsApp.'); ok = false; }
+      else erro('fat');
+      aviso.textContent = SIMPLES; aviso.hidden = false;
+      if (!ok) { esmaece(); zap(null, 0); barra(); return; }
+      var ra = telaS('a', p, fat, false), rb = telaS('b', p, fat, true);
+      var dEmp = r2(rb.compra[1].depois - ra.compra[1].depois), dCon = r2(rb.nota - ra.nota);
+      el('compara').textContent = (est.cred === 'pf' ? '' : 'Para a empresa fora do Simples que compra de você, o Híbrido sai ' +
+        (Math.abs(dEmp) < 0.005 ? 'pelo mesmo preço' : reais(Math.abs(dEmp)) + (dEmp < 0 ? ' mais barato' : ' mais caro')) + '. ') +
+        'Para o consumidor e a empresa do Simples, sai ' + reais(dCon) + ' mais caro. O ganho maior do Híbrido é você abater a CBS das suas compras, e essa parte fica fora desta conta.';
+      el('compara').hidden = false;
+      el('barra-t').textContent = 'Como hoje: ' + reais(ra.nota) + ' · Híbrido:';
+      el('zap').textContent = 'Quero saber se o Híbrido vale para mim';
+      el('barra-v').hidden = true; zap(p, 0); barra(); return;
+    }
+    erro('fat'); el('compara').hidden = true; el('zap').textContent = 'Quero a minha tabela refeita';
     if (est.tipo === 'serv') { var s = numBR(el('iss').value); if (/-/.test(el('iss').value) || !(s >= 2 && s <= 5)) { erro('iss', 'O ISS vai de 2% a 5%.'); ok = false; } else { erro('iss'); imp = s / 100; } } else erro('iss');
     if (est.tipo === 'merc') { var m = numBR(el('icms').value); if (/-/.test(el('icms').value) || !(m >= 0 && m <= 35) || String(el('icms').value).trim() === '') { erro('icms', 'Digite o ICMS da sua nota, de 0% a 35%.'); ok = false; } else { erro('icms'); imp = m / 100; } } else erro('icms');
     var dois = est.reg === 'nao';
@@ -364,13 +511,13 @@ function cenario(preco, imp, regime, uso, tipo) {
     if (!ok) { if (el('cen-a').hidden) aviso.hidden = true; esmaece(); zap(null, 0); barra(); return; }
     tela('a', p, imp, dois ? 'presumido' : est.reg);
     if (dois) tela('b', p, imp, 'real'); else some('b');
-    el('barra-t').textContent = dois ? 'No Presumido:' : 'Nota em 2027:';
+    el('barra-t').textContent = dois ? 'No Presumido:' : 'Nota em 2027:'; el('barra-v').hidden = false;
     zap(p, imp); barra();
   }
 
   function zap(p, imp) {
     var t = 'Olá, Cyr. Vim pela conta da CBS em 2027 no site.';
-    if (est.reg === 'simples') t += ' Estou no Simples e quero entender o efeito da CBS para os meus clientes.';
+    if (est.reg === 'simples') t += ' Estou no Simples' + (est.tipo === 'loc' ? '' : ', Anexo ' + est.anexo) + ', vendo ' + TIPOS[est.tipo].toLowerCase() + ', ' + CLIENTES[est.cred] + '. Quero saber se o Simples Híbrido vale para mim.';
     else if (p) {
       t += ' Fiz a conta com ' + reais(p).replace('\u00a0', ' ') + ', ' + TIPOS[est.tipo].toLowerCase();
       if (est.tipo === 'serv') t += ' com ISS de ' + pct(imp * 100, 0);
@@ -386,7 +533,7 @@ function cenario(preco, imp, regime, uso, tipo) {
     el('barra').hidden = !on;
   }
 
-  ['tipo', 'reg', 'cred'].forEach(function (nome) {
+  ['tipo', 'reg', 'cred', 'anexo'].forEach(function (nome) {
     [].forEach.call(document.querySelectorAll('[data-' + nome + ']'), function (b) {
       b.addEventListener('click', function () {
         est[nome] = b.getAttribute('data-' + nome);
@@ -395,7 +542,7 @@ function cenario(preco, imp, regime, uso, tipo) {
       });
     });
   });
-  ['preco', 'iss', 'icms'].forEach(function (id) { el(id).addEventListener('input', conta); });
+  ['preco', 'iss', 'icms', 'fat'].forEach(function (id) { el(id).addEventListener('input', conta); });
   window.addEventListener('scroll', barra, { passive: true });
   window.addEventListener('resize', barra);
   conta();
