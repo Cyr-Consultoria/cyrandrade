@@ -153,8 +153,8 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding:28px 0 40px;colo
 
 <span class="cota">Reforma Tributária · CBS em 2027</span>
 <h1>Quanto o seu preço muda <b>com a CBS em 2027</b></h1>
-<p class="lead">Em janeiro de 2027, o PIS e a Cofins saem da sua nota. Entram a CBS e o IBS, somados ao preço. Responda as perguntas e veja quanto cobrar para sobrar para você o mesmo que sobra hoje. A página mostra também quanto o seu cliente passa a pagar.</p>
-<p class="fonte">10,4% de CBS e 0,1% de IBS em 2027 (LC 214/2025). A referência da CBS foi aprovada pelo Senado em 09/12/2026.</p>
+<p class="lead">Em 1º de março de 2027, o PIS e a Cofins saem da sua nota. Até fevereiro, tudo segue como hoje. Entram a CBS e o IBS, somados ao preço. Responda as perguntas e veja quanto cobrar para sobrar para você o mesmo que sobra hoje. A página mostra também quanto o seu cliente passa a pagar.</p>
+<p class="fonte">10,4% de CBS e 0,1% de IBS em 2027 (LC 214/2025). A referência da CBS foi aprovada pelo Senado em 09/12/2026. O início passou de janeiro para 1º de março de 2027 por acordo homologado no STF em 21/12/2026.</p>
 
 <div class="simula">
 <form id="conta" novalidate onsubmit="return false">
@@ -240,7 +240,7 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding:28px 0 40px;colo
   <h2>O que fazer agora</h2>
   <ol>
     <li>Confirme com o seu contador o regime da empresa e se o seu produto ou serviço tem alíquota reduzida.</li>
-    <li id="passo2">Refaça a sua tabela de preços antes de janeiro.</li>
+    <li id="passo2">Refaça a sua tabela de preços para valer em 1º de março.</li>
     <li>Se quiser a tabela inteira refeita, me chame no WhatsApp.</li>
   </ol>
 <div class="acoes">
@@ -258,6 +258,7 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding:28px 0 40px;colo
     <tbody>
       <tr><td>PIS e Cofins de hoje, no serviço</td><td>Calculados sem o ISS na base</td><td>STF, Tema 118 (RE 592.616), 21/10/2026, com repercussão geral</td></tr>
       <tr><td>PIS e Cofins de hoje, na mercadoria</td><td>Calculados sem o ICMS na base</td><td>STF, Tema 69</td></tr>
+      <tr><td>Início da CBS e do IBS</td><td>1º de março de 2027. Em janeiro e fevereiro, PIS, Cofins, IPI, ICMS e ISS como hoje</td><td>Acordo homologado no STF, ADIs 8053 e 8071 (21/12/2026)</td></tr>
       <tr><td>Base da CBS e do IBS em 2027</td><td>Sem ISS, ICMS, PIS e Cofins</td><td>LC 214/2025, art. 12, §2º, V (2026 a 2032)</td></tr>
       <tr><td>ICMS de 2027</td><td>Sobre a nota inteira, com a CBS dentro</td><td>SEF/MG, Consulta 020/2026. Entendimento do fisco, em discussão na Justiça</td></tr>
       <tr><td>ISS de 2027</td><td>Sobre o preço do serviço, com a CBS dentro</td><td>LC 116, art. 7º. Não há exclusão em lei federal; São Paulo e Ponta Grossa já cobram assim</td></tr>
@@ -281,7 +282,7 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding:28px 0 40px;colo
   <p>Em 2027, o cliente abate a CBS da sua nota depois que ela é paga. Para a empresa que compra, a diferença pode demorar um pouco a aparecer.</p>
   <p>Quem vende no Lucro Presumido passa a abater em 2027 a CBS das próprias compras. Isso pode deixar o aumento menor do que a conta mostra.</p>
   <p>Quem vende no Lucro Real hoje abate 9,25% das compras, inclusive das feitas a fornecedor do Simples. Em 2027, da compra ao Simples como hoje, abate só a CBS de dentro do DAS, em geral de 1% a 4% da nota. Quem compra muito do Simples precisa subir o preço mais do que a conta mostra.</p>
-  <p>As alíquotas do ISS e do ICMS ficam iguais até 2028, caem de 2029 a 2032 e os dois impostos acabam em 2033. Na indústria, o IPI vai a zero em 2027 para quase todos os produtos e fica fora desta conta.</p>
+  <p>As alíquotas do ISS e do ICMS ficam iguais até 2028, caem de 2029 a 2032 e os dois impostos acabam em 2033. Na indústria, o IPI vai a zero em março de 2027 para quase todos os produtos e fica fora desta conta.</p>
   <p>A alíquota de cada produto ou serviço pode ter redução. As regras da Reforma Tributária continuam em regulamentação, e a tabela de cada item é refeita junto com o seu contador.</p>
 </details>
 
@@ -501,7 +502,7 @@ function simples(preco, rbt12, anexo, uso, tipo, hib) {
     el('campo-anexo').hidden = !simples || est.tipo === 'loc';
     el('campo-iss').hidden = simples || est.tipo !== 'serv';
     el('campo-icms').hidden = simples || est.tipo !== 'merc';
-    el('passo2').textContent = simples ? 'Com o seu contador, decida até março de 2027 se passa ao Híbrido em julho.' : 'Refaça a sua tabela de preços antes de janeiro.';
+    el('passo2').textContent = simples ? 'Com o seu contador, decida até março de 2027 se passa ao Híbrido em julho.' : 'Refaça a sua tabela de preços para valer em 1º de março.';
     var aviso = el('aviso');
     var bruto = el('preco').value, p = numBR(bruto), ok = true, imp = 0;
     if (/-/.test(bruto) || !(p >= 0.01)) { erro('preco', 'Digite o preço de hoje, em reais.'); ok = false; }
