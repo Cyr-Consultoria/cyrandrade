@@ -540,7 +540,7 @@ function simples(preco, rbt12, anexo, uso, tipo, hib) {
 
   function zap(p, imp) {
     var t = 'Olá, Cyr. Vim pela conta da CBS em 2027 no site.';
-    if (est.reg === 'simples') t += ' Estou no Simples' + (est.tipo === 'loc' ? '' : ', Anexo ' + est.anexo) + ', vendo ' + TIPOS[est.tipo].toLowerCase() + ', ' + CLIENTES[est.cred] + '. Quero saber se o Simples Híbrido vale para mim.';
+    if (est.reg === 'simples') t += ' Estou no Simples' + (est.tipo === 'loc' ? '' : ', Anexo ' + est.anexo) + ', vendo ' + TIPOS[est.tipo].toLowerCase() + ', ' + CLIENTES[est.cred] + '. Quero a minha tabela de preço refeita para março e saber se o Simples Híbrido vale para mim.';
     else if (p) {
       t += ' Fiz a conta com ' + reais(p).replace('\u00a0', ' ') + ', ' + TIPOS[est.tipo].toLowerCase();
       if (est.tipo === 'serv') t += ' com ISS de ' + pct(imp * 100, 0);
