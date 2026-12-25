@@ -158,7 +158,7 @@ h2{font-size:1.3rem;letter-spacing:-.02em} a.link,.regimes a{font-weight:600}
 .sis{border:0;padding-top:0} .rot{font:600 1.08rem/1.3 var(--f);letter-spacing:-.01em;text-transform:none;color:var(--tx)}
 .lista,.ganhos{border-top:0} .lista li:last-child{border:0} .lista li{padding-left:26px} .lista li::before{left:2px;top:21px;width:9px;height:9px;border-radius:50%}
 .telas{gap:24px} .telas figure{border:1px solid var(--fio);border-radius:30px;box-shadow:var(--altop);padding:12px;overflow:hidden} .telas img{border-radius:18px} .telas figcaption{padding:12px 8px 4px;color:var(--tx2)}
-.video video{border:12px solid var(--base);border-radius:44px;box-shadow:var(--alto),0 0 0 1px var(--fio)}
+.video video{background:var(--base);object-fit:cover;border:12px solid var(--base);border-radius:44px;box-shadow:var(--alto),0 0 0 1px var(--fio)}
 .planos{border:0;gap:22px} .plano,.plano+.plano{border:1px solid var(--fio);border-radius:36px;box-shadow:var(--altop);padding:28px 22px} .plano-dest{background:var(--base);box-shadow:var(--alto),inset 0 0 0 2px var(--acento)!important} .p-nome{font:600 1.05rem/1.2 var(--f);letter-spacing:0;text-transform:none;color:var(--tx)} .p-valor{font-weight:300;font-size:2.3rem;letter-spacing:-.045em} .p-desc{color:var(--tx)} .plano .btn{font-size:.95rem}
 .fecho{border:1px solid var(--fio);border-radius:40px;box-shadow:var(--alto);padding:34px 30px}
 /* simuladores */
@@ -231,15 +231,15 @@ body:has(#consent:not([hidden])) .zap{bottom:calc(136px + env(safe-area-inset-bo
   <p class="ressalva">Telas do sistema em uso, com dados fictícios.</p>
 
   <div class="video">
-    <video controls playsinline preload="none" poster="/video-manutencao.webp" width="720" height="1280" aria-label="Vídeo de um minuto e meio sobre o Gerenciador de Manutenções">
-      <source src="/video-manutencao.mp4" type="video/mp4">
+    <video controls playsinline preload="none" poster="/video-manutencao.webp?v=2" width="720" height="1280" aria-label="Vídeo de um minuto e quarenta sobre o Gerenciador de Manutenções">
+      <source src="/video-manutencao.mp4?v=2" type="video/mp4">
     </video>
-    <p>Em um minuto e meio: a ordem que some, a hora que não se cobra, a peça que ninguém lança, o retrabalho que ninguém conta, e como o sistema resolve cada um.</p>
+    <p>Em um minuto e quarenta: a ordem que some, a hora que não se cobra, a peça que ninguém lança, o retrabalho que ninguém conta, e como o sistema resolve cada um.</p>
   </div>
 
   <span class="rot">O que o sistema faz</span>
   <ul class="lista">
-    <li>Abre a ordem de serviço com cliente, equipamento, técnico, horímetro, hora de início e fim, e cada peça gasta</li>
+    <li>Abre a ordem de serviço com cliente, equipamento, técnico, horímetro, hora de início e fim, o que foi feito e o valor das peças</li>
     <li>Mostra horas, tempo médio e reaberturas de cada técnico, no mês e no ano</li>
     <li>Pontua cada técnico pela complexidade do serviço e pelo cumprimento da agenda</li>
     <li>Marca no mapa onde estão os atendimentos e a distância da base</li>
@@ -248,14 +248,14 @@ body:has(#consent:not([hidden])) .zap{bottom:calc(136px + env(safe-area-inset-bo
 
   <span class="rot">O que o gestor ganha</span>
   <div class="ganhos">
-    <div><b>Peças e custos registrados</b><span>Peças e serviço lançados em cada ordem, tanto no atendimento ao seu cliente quanto na manutenção da sua própria frota. Você sabe quanto cada equipamento custou.</span></div>
+    <div><b>Peças e custos registrados</b><span>Peças e serviço lançados em cada ordem, tanto no atendimento ao seu cliente quanto na manutenção da sua própria frota. Você sabe quanto custou cada ordem, e em qual equipamento.</span></div>
     <div><b>Tempo de atendimento</b><span>Tempo médio, tempo típico e o tempo em que 90% das ordens terminam, por técnico, serviço e cliente.</span></div>
     <div><b>Retrabalho</b><span>Quantas ordens voltaram, quem fez o primeiro atendimento e as horas que retornam ao cliente.</span></div>
     <div><b>Desempenho da equipe</b><span>Ordens, horas, agenda cumprida e pontos de cada técnico no mês, lado a lado.</span></div>
     <div><b>Comparativo de serviços</b><span>Preventiva contra corretiva, complexidade, tipo de equipamento e fabricante.</span></div>
     <div><b>Clientes e região</b><span>Ordens e horas por cliente e por cidade, com a distância de cada cidade até a base.</span></div>
     <div><b>Preventivas e horímetro</b><span>Prazo de cada preventiva, reagendamentos e o horímetro do equipamento em cada ordem.</span></div>
-    <div><b>Relatório completo para o cliente</b><span>Um arquivo que abre no celular dele, com cada ordem, as horas, as peças e os valores, da máquina locada e da que você atendeu na empresa dele. Ele filtra, clica nos gráficos e enxerga a operação inteira, no histórico completo ou no período que você escolher. Também sai em PDF e em Excel.</span></div>
+    <div><b>Relatório completo para o cliente</b><span>Um arquivo que abre no celular dele, com cada ordem, o equipamento, as horas, as peças e os valores. Ele filtra, clica nos gráficos e enxerga a operação inteira, no histórico completo ou no período que você escolher. Também sai em PDF e em Excel.</span></div>
   </div>
 
   <span class="rot">Para quem é</span>
