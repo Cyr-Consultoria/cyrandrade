@@ -219,6 +219,7 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding:28px 0 40px;colo
 </form>
 
 <section class="res" id="res" aria-live="polite">
+  <p class="aviso" id="mono" hidden>Vende autopeça, pneu, remédio, perfume ou bebida fria? Esta conta não vale para esses produtos, e o preço deles também pode mudar em março. <a href="/cbs/">Ver o que muda</a></p>
   <p class="aviso" id="aviso" hidden></p>
   <p class="aviso" id="compara" hidden></p>
   <article class="cen" id="cen-a" hidden>
@@ -513,6 +514,7 @@ function simples(preco, rbt12, anexo, uso, tipo, hib) {
   function conta() {
     var simples = est.reg === 'simples';
     usos(); anexos();
+    el('mono').hidden = est.tipo !== 'merc'; /* monofásico: o PIS e a Cofins já vêm pagos da indústria, e esta conta não separa */
     el('campo-fat').hidden = !simples;
     el('campo-anexo').hidden = !simples || est.tipo === 'loc';
     el('campo-iss').hidden = simples || est.tipo !== 'serv';
