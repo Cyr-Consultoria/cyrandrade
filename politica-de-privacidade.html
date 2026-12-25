@@ -69,7 +69,7 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding:28px 0 40px;colo
 
 <span class="cota">Documento</span>
 <h1>Política de <b>privacidade</b></h1>
-<p class="data">Atualizada em 06/11/2026.</p>
+<p class="data">Atualizada em 25/12/2026.</p>
 
 <h2>Quem cuida dos dados</h2>
 <p>Cyr Andrade Consultoria Empresarial, Juiz de Fora/MG. Qualquer pedido sobre dados vai para <a href="mailto:consultoria@cyrandrade.com.br">consultoria@cyrandrade.com.br</a>.</p>
@@ -78,9 +78,9 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding:28px 0 40px;colo
 <p>O formulário não envia nada para este site. Ele monta a mensagem e abre o WhatsApp, e só segue o que for enviado por lá. A partir daí a conversa também segue as regras do WhatsApp.</p>
 <p>Nome, empresa e o que for escrito servem para responder ao contato e preparar a primeira conversa. Base legal: procedimentos preliminares de um contrato, a pedido de quem escreveu (LGPD, art. 7º, V).</p>
 
-<h2>Medição de visitas e anúncios</h2>
-<p>Com o aceite de quem visita, o site usa cookies do Google Analytics e do Pixel da Meta para contar visitas, saber de onde elas vêm e medir os anúncios, como quantas pessoas clicaram para falar no WhatsApp. Sem o aceite, nenhum dos dois carrega. Base legal: consentimento (LGPD, art. 7º, I).</p>
-<p>Esses dados ficam com o Google e com a Meta, pelas regras de cada um: <a href="https://policies.google.com/privacy?hl=pt-BR" target="_blank" rel="noopener">política do Google</a> e <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">política da Meta</a>.</p>
+<h2>Medição de visitas</h2>
+<p>Com o aceite de quem visita, o site usa cookies do Google Analytics para contar visitas, saber de onde elas vêm e quantas pessoas clicaram para falar no WhatsApp. Sem o aceite, o Analytics não carrega. Base legal: consentimento (LGPD, art. 7º, I).</p>
+<p>Esses dados ficam com o Google, pelas regras dele: <a href="https://policies.google.com/privacy?hl=pt-BR" target="_blank" rel="noopener">política do Google</a>.</p>
 <p>A escolha pode ser mudada a qualquer momento. Depois de apagada, a pergunta volta na próxima visita.</p>
 <button class="btn btn-sec" type="button" id="apagar">Apagar minha escolha de cookies</button>
 <p class="ok" id="apagado" role="status" hidden>Escolha apagada.</p>
@@ -125,13 +125,13 @@ body .consent{border-radius:0;background:var(--card);box-shadow:0 0 0 1px var(--
 body .consent button,body .consent button.sim{border-radius:0;background:transparent;color:var(--tx);box-shadow:inset 0 0 0 1px var(--line-forte)}
 </style>
 <div class="consent" id="consent" role="region" aria-label="Cookies" hidden>
-  <p>Com o seu aceite, o site conta visitas e mede anúncios com cookies do Google e da Meta. <a href="/politica-de-privacidade.html">Privacidade</a></p>
+  <p>Com o seu aceite, o site conta as visitas com cookies do Google. <a href="/politica-de-privacidade.html">Privacidade</a></p>
   <div class="consent-bt"><button type="button" data-consent="nao">Recusar</button><button type="button" class="sim" data-consent="sim">Aceitar</button></div>
 </div>
 <script>
 (function () {
   // ga4: "G-XXXXXXXXXX" (Google Analytics) · ads: "AW-XXXXXXXXX" (Google Ads, opcional) · pixel: só o número (Meta)
-  var MEDICAO = { ga4: '', ads: '', pixel: '' };
+  var MEDICAO = { ga4: 'G-VQ7V3TVHV9', ads: '', pixel: '' };
   if (!MEDICAO.ga4 && !MEDICAO.ads && !MEDICAO.pixel) return;
   var CHAVE = 'cyr_cookies_v1', ligado = false;
   function ler() { try { return localStorage.getItem(CHAVE); } catch (e) { return null; } }

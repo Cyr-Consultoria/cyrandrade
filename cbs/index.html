@@ -178,13 +178,13 @@ body .consent{border-radius:0;background:var(--card);box-shadow:0 0 0 1px var(--
 body .consent button,body .consent button.sim{border-radius:0;background:transparent;color:var(--tx);box-shadow:inset 0 0 0 1px var(--line-forte)}
 </style>
 <div class="consent" id="consent" role="region" aria-label="Cookies" hidden>
-  <p>Com o seu aceite, o site conta visitas e mede anúncios com cookies do Google e da Meta. <a href="/politica-de-privacidade.html">Privacidade</a></p>
+  <p>Com o seu aceite, o site conta as visitas com cookies do Google. <a href="/politica-de-privacidade.html">Privacidade</a></p>
   <div class="consent-bt"><button type="button" data-consent="nao">Recusar</button><button type="button" class="sim" data-consent="sim">Aceitar</button></div>
 </div>
 <script>
 (function () {
   // ga4: "G-XXXXXXXXXX" (Google Analytics) · ads: "AW-XXXXXXXXX" (Google Ads, opcional) · pixel: só o número (Meta)
-  var MEDICAO = { ga4: '', ads: '', pixel: '' };
+  var MEDICAO = { ga4: 'G-VQ7V3TVHV9', ads: '', pixel: '' };
   if (!MEDICAO.ga4 && !MEDICAO.ads && !MEDICAO.pixel) return;
   var CHAVE = 'cyr_cookies_v1', ligado = false;
   function ler() { try { return localStorage.getItem(CHAVE); } catch (e) { return null; } }
